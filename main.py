@@ -201,13 +201,15 @@ def factor(n):
 
 
 def main():
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     try:
-        names = os.listdir("/input")
+        names = os.listdir(in_dir)
     except OSError:
         names = []
     if names:
         name = names[0]
-        with open("/input/" + name, "rb") as fh:
+        with open(os.path.join(in_dir, name), "rb") as fh:
             data = fh.read()
     else:
         import sys
@@ -227,9 +229,9 @@ def main():
     if text:
         text += "\n"
     if name is not None:
-        os.makedirs("/output", exist_ok=True)
+        os.makedirs(out_dir, exist_ok=True)
         out_name = name[:-3] + ".out" if name.endswith(".in") else name + ".out"
-        with open("/output/" + out_name, "w") as fh:
+        with open(os.path.join(out_dir, out_name), "w") as fh:
             fh.write(text)
     else:
         import sys
